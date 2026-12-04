@@ -101,6 +101,29 @@ python ../eval-starter/run_eval.py --golden data/golden_civilcode.csv \
 - **MRR**：正确卡片排第几的倒数均值，专门惩罚"找到了但排太后"
 - **拒答准确率**：库里没有的题，能否老实说"没有相关信息"
 
+## 测试
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+15 个测试，全部本地跑、不依赖 Ollama 和网络（0.3 秒跑完）。每个测试函数的第一行都注明了它守的是哪个历史事故：
+
+| 文件 | 守什么 |
+|---|---|
+| `tests/test_ingest.py` | chunk id 不随切片参数漂移；切片不跨小节；同输入结果稳定 |
+| `tests/test_embedding.py` | 跨进程向量一致（防 `hash()` 加盐事故复发）；桶不越界；向量已归一化 |
+| `tests/test_store.py` | 重复 ingest 幂等；版本不符拒绝加载旧索引；检索按分数降序 |
+| `tests/test_pipeline.py` | 低于阈值拒答且**不调用模型**；LLM 挂了退化为抽取式；阈值 0 时关闭 |
+
+这些测试做过**变异验证**——不是「写了就算」，而是把代码改坏看它会不会红：
+
+- 把 `blake2b` 换回内置 `hash()` → `test_跨进程向量一致` 失败
+- 删掉 `embed_version` 校验 → `test_版本不匹配时拒绝加载旧索引` 失败
+
+两条都成功拦截，还原后全绿。
+
 ## 拒答机制
 
 `REFUSE_THRESHOLD` 设定后，top1 相似度低于该值就直接返回"文档中没有相关信息"，不调模型。
