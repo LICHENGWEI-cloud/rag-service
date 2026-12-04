@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1200px; height:780px; overflow:hidden; }
+  body {
+    background:#0d1117; font-family:"SF Mono","Menlo","Consolas",monospace;
+    padding:40px 48px; color:#c9d1d9;
+  }
+  .win {
+    border:1px solid #30363d; border-radius:10px; overflow:hidden;
+    background:#161b22; box-shadow:0 20px 60px rgba(0,0,0,.6);
+  }
+  .bar {
+    height:38px; display:flex; align-items:center; gap:8px;
+    padding:0 14px; background:#21262d; border-bottom:1px solid #30363d;
+  }
+  .dot { width:12px; height:12px; border-radius:50%; }
+  .r{background:#ff5f57}.y{background:#febc2e}.g{background:#28c840}
+  .title { margin-left:10px; font-size:12px; color:#8b949e; letter-spacing:.3px; }
+  .body { padding:22px 24px 26px; font-size:14.5px; line-height:1.85; }
+  .prompt { color:#8b949e; }
+  .cmd { color:#e6edf3; }
+  .k { color:#79c0ff; }
+  .s { color:#a5d6ff; }
+  .json { color:#c9d1d9; }
+  .key { color:#7ee787; }
+  .num { color:#f0883e; }
+  .dim { color:#8b949e; }
+  .ans { color:#e6edf3; }
+  .hl { color:#58a6ff; }
+  .badge {
+    display:inline-block; padding:1px 8px; border-radius:20px; font-size:11.5px;
+    background:#1f6feb22; color:#58a6ff; border:1px solid #1f6feb55; margin-left:6px;
+  }
+  .good { background:#23863622; color:#3fb950; border:1px solid #23863655; }
+  .sp { height:14px; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="bar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="title">rag-service — 127.0.0.1:8000</span>
+  </div>
+  <div class="body">
+    <div><span class="prompt">$ </span><span class="cmd">curl -s -X POST localhost:8000/query -H <span class="s">'Content-Type: application/json'</span> \</span></div>
+    <div style="padding-left:18px"><span class="cmd">-d <span class="s">'{"question":"在小区里被别人的狗咬了该找谁赔","top_k":3}'</span></span></div>
+    <div class="sp"></div>
+    <div class="json">{</div>
+    <div class="json">&nbsp;&nbsp;<span class="key">"answer"</span>: <span class="ans">"饲养动物造成他人损害的，动物饲养人或者管理人应当承担侵权责任。</span></div>
+    <div class="json"><span class="ans">&nbsp;&nbsp;&nbsp;&nbsp;但能够证明损害是因被侵权人故意或者重大过失造成的，可以不承担或减轻责任。"</span>,</div>
+    <div class="json">&nbsp;&nbsp;<span class="key">"sources"</span>: [</div>
+    <div class="json">&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="key">"chunk_id"</span>: <span class="ans">"民法典#s127-c0"</span>, <span class="key">"score"</span>: <span class="num">0.6047</span> }, <span class="dim">← 第1245条 饲养动物</span></div>
+    <div class="json">&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="key">"chunk_id"</span>: <span class="ans">"民法典#s121-c3"</span>, <span class="key">"score"</span>: <span class="num">0.5579</span> },</div>
+    <div class="json">&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="key">"chunk_id"</span>: <span class="ans">"民法典#s121-c0"</span>, <span class="key">"score"</span>: <span class="num">0.5467</span> }</div>
+    <div class="json">&nbsp;&nbsp;],</div>
+    <div class="json">&nbsp;&nbsp;<span class="key">"latency_ms"</span>: <span class="num">7315</span>, <span class="key">"top_score"</span>: <span class="num">0.6047</span>,</div>
+    <div class="json">&nbsp;&nbsp;<span class="key">"mode"</span>: <span class="ans">"llm"</span>, <span class="key">"refused"</span>: <span class="ans">false</span></div>
+    <div class="json">}</div>
+    <div class="sp"></div>
+    <div><span class="prompt">$ </span><span class="cmd">curl -s localhost:8000/query -d <span class="s">'{"question":"现在个人所得税起征点是多少钱"}'</span></span></div>
+    <div class="json"><span class="dim">{</span> <span class="key">"answer"</span>: <span class="ans">"文档中没有相关信息"</span>, <span class="key">"top_score"</span>: <span class="num">0.4762</span>, <span class="key">"refused"</span>: <span class="ans">true</span> <span class="dim">}</span><span class="badge good">低于阈值 0.53，直接拒答、不调模型</span></div>
+  </div>
+</div>
+</body>
+</html>

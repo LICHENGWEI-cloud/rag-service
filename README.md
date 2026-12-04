@@ -48,6 +48,10 @@ curl -N -X POST localhost:8000/query/stream -H 'Content-Type: application/json' 
   -d '{"question":"租的房子漏水房东不管能自己修吗"}'
 ```
 
+实际返回长这样（`bge-m3` + 阈值 0.53）。第一个问题命中第 1245 条并按原文作答，第二个问题库外，分数 0.476 低于阈值，直接拒答、不调模型：
+
+![demo](docs/demo.png)
+
 接口文档：`http://127.0.0.1:8000/docs`
 
 ## 目录
