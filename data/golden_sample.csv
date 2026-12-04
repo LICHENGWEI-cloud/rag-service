@@ -1,0 +1,9 @@
+qid,question,expected_answer,gold_chunk_ids,difficulty,type,notes
+s01,整机保修多久,整机保修 12 个月，主要部件 24 个月,sample#s2-c0,easy,fact,整机与部件时长不同
+s02,人为损坏能免费保修吗,不能，人为损坏不在免费保修范围内，需付费维修,sample#s3-c0,medium,fact,
+s03,跨境买的机器国内保修吗,不保修，跨境购买仅支持原购买地售后,sample#s4-c0,hard,fact,同一段落里同时出现"不支持"和"支持"，最易翻车
+s04,七天无理由退货运费谁出,买家承担,sample#s5-c0,easy,fact,
+s05,质量问题和无理由退货的运费有什么区别,质量问题商家承担，无理由买家承担,sample#s5-c0,medium,compare,需要在一段里对比两个分支
+s06,报修要准备什么材料,需要提供购买凭证,sample#s6-c0;sample#s2-c0,medium,multi_hop,流程与保修凭证两处
+s07,可以补差价换其他型号吗,不可以，仅支持同型号同规格换货,sample#s5-c0,medium,fact,否定句检索
+s08,有以旧换新服务吗,文档中没有相关信息,none,hard,negative,库里确实没有，测幻觉
